@@ -6,6 +6,7 @@ if (!empty($_SESSION['user_id']) || !empty($_SESSION['admin_id'])) {
 }
 portal_no_cache();
 
+$notice = flash_take();
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email    = trim((string) ($_POST['email'] ?? ''));
@@ -88,6 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="login-card">
                 <h2>Client portal</h2>
                 <p>Sign in to see your plan, invoices and contracts.</p>
+                <?php if ($notice && !$error): ?><div class="success" role="status"><?= h($notice) ?></div><?php endif; ?>
                 <?php if ($error): ?><div class="error-box" role="alert"><?= h($error) ?></div><?php endif; ?>
                 <form method="POST" action="/portal/login.php">
                     <?= csrf_field() ?>
@@ -101,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <button type="submit" class="login-btn-main">Sign in</button>
                 </form>
-                <div class="login-footer"><a href="/contact">Need access? Contact us</a></div>
+                <div class="login-footer"><a href="/portal/forgot.php">Forgot your password?</a> &middot; <a href="/contact">Need access? Contact us</a></div>
             </div>
             <div class="login-back"><a href="/">Back to Sunny Monkeys</a></div>
         </div>
