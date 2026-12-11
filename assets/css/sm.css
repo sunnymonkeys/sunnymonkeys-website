@@ -204,7 +204,7 @@ h4 { font-size: var(--t-3); font-weight: 600; line-height: 1.2; }
 }
 .site-nav a:hover, .site-nav a[aria-current="page"] { border-bottom-color: var(--blue); }
 .site-nav .nav-actions { display: flex; align-items: center; gap: var(--s-3); }
-.site-nav .nav-actions .btn { min-height: 2.6rem; padding: 0.45rem 1.1rem; font-size: 1.125rem; }
+.site-nav .nav-actions .btn { min-height: 2.6rem; padding: 0.45rem 1.1rem; font-size: 1.125rem; white-space: nowrap; }
 .nav-login {
   display: inline-flex; align-items: center; gap: 0.45rem; margin-left: var(--s-3); padding: 0.4rem 0 0.4rem var(--s-3);
   border-left: 1px solid var(--grey-2); font: 500 var(--t-small) / 1 var(--font-body); color: var(--grey-3);
