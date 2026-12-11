@@ -1,9 +1,14 @@
 <?php
-// Copy this file to mail.php (same folder) and put in the Titan mailbox password.
+// Copy this file to mail.php (same folder) and fill in the password.
 // mail.php is never committed to Git and can't be opened from a browser.
+// The site sends through the Google Workspace mailbox. MAIL_PASS is an app password
+// for that mailbox (Google Account > Security > App passwords; needs 2-Step Verification),
+// typed without spaces. The normal Google password does not work here.
 
-define('MAIL_HOST', 'smtp.titan.email');
+define('MAIL_HOST', 'smtp.gmail.com');
 define('MAIL_PORT', 465);                          // SSL/TLS
 define('MAIL_USER', 'contact@sunnymonkeys.com');   // the mailbox that sends
-define('MAIL_PASS', 'your-mailbox-password');
-define('MAIL_TO',   'contact@sunnymonkeys.com');   // where new inquiries are sent
+define('MAIL_PASS', 'your-16-letter-app-password');
+// Where new inquiries are sent. Use a different address from MAIL_USER: Gmail files
+// mail an account sends to itself under Sent, not the inbox.
+define('MAIL_TO',   'contact@sunnymonkeys.com');

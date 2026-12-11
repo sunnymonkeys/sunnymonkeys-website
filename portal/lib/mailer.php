@@ -1,5 +1,5 @@
 <?php
-// Minimal SMTP sender for the Titan mailbox (implicit TLS + AUTH LOGIN), no libraries needed.
+// Minimal SMTP sender (implicit TLS + AUTH LOGIN), no libraries needed. Sends through the Google Workspace mailbox (smtp.gmail.com, app password).
 // Settings come from config/mail.php (not in the repo). Returns true, or an error string.
 
 function sm_send_mail(string $to, string $subject, string $body, ?string $replyTo = null)

@@ -1,7 +1,7 @@
 <?php
 // Receives the website's contact form and newsletter sign-ups.
 // Every submission is saved to the `inquiries` table FIRST, so nothing is lost if email fails.
-// Contact messages are then emailed through Titan (see config/mail.php) after the visitor gets a reply.
+// Contact messages are then emailed through the Google Workspace mailbox (see config/mail.php) after the visitor gets a reply.
 
 ignore_user_abort(true);
 header('Content-Type: text/plain; charset=utf-8');
